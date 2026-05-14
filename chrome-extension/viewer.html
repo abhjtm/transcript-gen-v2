@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transcript Viewer</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: 100%; max-width: 900px; margin: 0 auto; padding: 24px; }
+    #app { max-width: 100%; }
+    .viewer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .viewer-header h1 { font-size: 18px; font-weight: 600; color: #f4f4f5; }
+    .pf-code { max-height: 600px; }
+    .pf-markdown { max-height: 600px; overflow-y: auto; }
+    footer { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="viewer-header">
+      <div class="header-left">
+        <svg class="logo" viewBox="0 0 24 24" width="20" height="20" fill="#e94560">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+        </svg>
+        <h1>Transcript Viewer</h1>
+      </div>
+      <span id="status-dot" class="dot dot-disconnected"></span>
+    </div>
+
+    <section id="progress-section">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill indeterminate"></div>
+      </div>
+      <p id="progress-text">Connecting to MCP server…</p>
+    </section>
+
+    <section id="error-section" hidden>
+      <div class="error-box">
+        <span class="error-icon">✕</span>
+        <p id="error-text"></p>
+      </div>
+    </section>
+
+    <section id="result-section" hidden></section>
+
+    <footer>
+      <button id="raw-toggle" class="link-btn" hidden>View raw JSON</button>
+    </footer>
+    <section id="raw-section" hidden>
+      <pre id="raw-json"></pre>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+  <script src="mcp-client.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

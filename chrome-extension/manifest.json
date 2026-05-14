@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Transcript Generator",
+  "version": "1.0.0",
+  "description": "Transcribe YouTube videos via MCP server with Gemini-powered cleanup",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Transcript Generator"
+  }
+}
